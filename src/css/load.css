@@ -1,0 +1,230 @@
+/* Styles modernes pour la page de chargement */
+.modern-loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.light-mode.modern-loading-screen {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.dark-mode.modern-loading-screen {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.modern-loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  max-width: 400px;
+  width: 90%;
+}
+
+/* Container logo avec halo */
+.logo-halo-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+}
+
+.halo-effect {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  animation: halo-pulse 2s ease-in-out infinite;
+}
+
+.light-mode .halo-effect {
+  border: 2px solid rgba(18, 140, 126, 0.1);
+}
+
+.dark-mode .halo-effect {
+  border: 2px solid rgba(37, 211, 102, 0.1);
+}
+
+@keyframes halo-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+.logo-pulse {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  animation: logo-float 3s ease-in-out infinite;
+}
+
+.modern-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1));
+}
+
+@keyframes logo-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.05);
+  }
+}
+
+/* Barre de progression moderne */
+.modern-progress-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.light-mode .progress-info {
+  color: var(--light-text-secondary);
+}
+
+.dark-mode .progress-info {
+  color: var(--dark-text-secondary);
+}
+
+.progress-percent {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.light-mode .progress-percent {
+  color: var(--light-accent);
+}
+
+.dark-mode .progress-percent {
+  color: var(--dark-accent);
+}
+
+.modern-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.dark-mode .modern-progress-bar {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.modern-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #128C7E, #25D366);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.progress-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: progress-shimmer 1.5s infinite;
+}
+
+@keyframes progress-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Indicateurs de statut */
+.status-indicators {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 300px;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  transition: all 0.3s ease;
+  opacity: 0.5;
+}
+
+.status-item.active {
+  opacity: 1;
+}
+
+.light-mode .status-item.active {
+  color: var(--light-accent);
+}
+
+.dark-mode .status-item.active {
+  color: var(--dark-accent);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.light-mode .status-dot {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.dark-mode .status-dot {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.status-item.active .status-dot {
+  transform: scale(1.2);
+}
+
+.light-mode .status-item.active .status-dot {
+  background: var(--light-accent);
+}
+
+.dark-mode .status-item.active .status-dot {
+  background: var(--dark-accent);
+}
+
+/* Animation de sortie */
+.modern-loading-screen.fade-out {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.5s ease;
+}
